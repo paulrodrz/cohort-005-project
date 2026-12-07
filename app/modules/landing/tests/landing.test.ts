@@ -160,6 +160,13 @@ describe("landing page featured courses", () => {
       ["Other", 1],
     ]);
   });
+
+  it("counts a module with no lessons as zero", () => {
+    const id = addCourse("Empty module", day(1));
+    addLessons(id, [0, 2]);
+
+    expect(getLanding().featuredCourses.map((c) => c.lessonCount)).toEqual([2]);
+  });
 });
 
 describe("landing page stats", () => {
