@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
+import { applyTheme } from "~/lib/theme";
 
-/**
- * Whether the page is in dark mode, and a toggle that flips it and remembers
- * the choice under `cadence-theme`, which the inline script in `root.tsx`
- * reads before first paint.
- */
+/** Whether the page is in dark mode, and a toggle that flips and saves it. */
 export function useThemeToggle() {
   const [isDark, setIsDark] = useState(false);
 
@@ -15,10 +12,10 @@ export function useThemeToggle() {
   function toggleDarkMode() {
     const next = !isDark;
     setIsDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("cadence-theme", next ? "dark" : "light");
-    } catch {}
+    applyTheme(next, {
+      root: document.documentElement,
+      storage: localStorage,
+    });
   }
 
   return { isDark, toggleDarkMode };

@@ -1,5 +1,5 @@
 import { NavLink, Form } from "react-router";
-import { useThemeToggle } from "~/lib/use-theme-toggle";
+import { useThemeToggle } from "~/components/use-theme-toggle";
 import { cn } from "~/lib/utils";
 import { UserRole } from "~/db/schema";
 import { UserAvatar } from "~/components/user-avatar";

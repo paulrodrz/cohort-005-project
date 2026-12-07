@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useThemeToggle } from "~/lib/use-theme-toggle";
+import { useThemeToggle } from "~/components/use-theme-toggle";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "~/components/ui/button";
 
