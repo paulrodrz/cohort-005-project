@@ -15,7 +15,7 @@ export function LandingHeader({ signedIn }: { signedIn: boolean }) {
         <Link to="/" className="shrink-0 text-xl font-bold tracking-tight">
           Cadence
         </Link>
-        <nav className="flex items-center gap-3 sm:gap-6">
+        <nav className="flex items-center gap-2 sm:gap-6">
           <Link to="/courses" className={navLink}>
             Courses
           </Link>
